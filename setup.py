@@ -27,6 +27,9 @@ setup(name='silvermirror',
       entry_points="""
       # -*- Entry points: -*-
       [console_scripts]
-      silvermirror = silvermirror.unify:unify
+      silvermirror = silvermirror.unify:main
+
+      [silvermirror.reflectors]
+      unison = silvermirror.unison:unison
       """,
       )

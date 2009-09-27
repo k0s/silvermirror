@@ -42,6 +42,8 @@ the user's home directory is used.
   * ignore: global patterns of files and directories to ignore. Paths  
 matching these patterns will not be versioned.
 
+  * reflector: which back-end to use (unison, hg, etc)
+
 Each section has the following configuration options:
 
   * directory: path of the resource. If a relative path is used, it is  
