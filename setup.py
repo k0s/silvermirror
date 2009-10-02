@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-version = '0.0'
+version = '0.1'
 
 setup(name='silvermirror',
       version=version,
@@ -28,6 +28,7 @@ setup(name='silvermirror',
       # -*- Entry points: -*-
       [console_scripts]
       silvermirror = silvermirror.unify:main
+      mirror-hg = silvermirror.hg:main
 
       [silvermirror.reflectors]
       unison = silvermirror.unison:unison
