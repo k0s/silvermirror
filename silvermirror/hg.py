@@ -4,7 +4,9 @@ stub for the hg backend of silvermirror
 """
 
 import os
+import sys
 from mercurial import commands, hg, ui
+from optparse import OptionParser
 
 def update(host, path):
     """
@@ -35,3 +37,12 @@ def repositories(path):
         except mercurial.repo.RepoError:
             pass
     return repos
+
+def main(args=sys.argv[1:]):
+    parser = OptionParser()
+    options, args = parser.parse_args(args)
+    if len(args) > 1:
+        raise NotImplementedError
+
+if __name__ == '__main__':
+    main()
