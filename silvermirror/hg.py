@@ -17,3 +17,21 @@ def update(host, path):
     except mercurial.repo.RepoError:
         repo = hg.repository(ui, 'ssh://%s/%s' % (host, path))
         command = commands.clone
+
+def repositories(path):
+    """
+    return all hg repositories in a path
+    """
+
+    ui = ui.ui()
+    files = [ os.path.join(path, f) for f in os.listdir(path) ]
+    directories = [ f for f in files if os.path.isdir(f) ]
+                    
+    repos = []
+    for d in directories:
+        try: 
+            repo = hg.repository(ui, d)
+            repos.append(os.path.basename(d))
+        except mercurial.repo.RepoError:
+            pass
+    return repos
