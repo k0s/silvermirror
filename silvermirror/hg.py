@@ -40,9 +40,11 @@ def repositories(path):
 
 def main(args=sys.argv[1:]):
     parser = OptionParser()
+    parser.add_option('-H', '--host', dest='host')
     options, args = parser.parse_args(args)
-    if len(args) > 1:
-        raise NotImplementedError
+    if len(args) != 1:
+        parser.print_usage()
+        parser.exit()
 
 if __name__ == '__main__':
     main()
