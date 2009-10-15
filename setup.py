@@ -17,10 +17,12 @@ setup(name='silvermirror',
       include_package_data=True,
       zip_safe=False,
       install_requires=[
-          # -*- Extra requirements: -*-
         'martINI',
         'netifaces'
       ],
+      extras_require={
+        'mirror-hg': [ 'lxml' ],
+        },
       dependency_links=[
         'https://svn.openplans.org/svn/standalone/martINI#egg=martINI',
         ],
@@ -28,7 +30,7 @@ setup(name='silvermirror',
       # -*- Entry points: -*-
       [console_scripts]
       silvermirror = silvermirror.unify:main
-      mirror-hg = silvermirror.hg:main
+      mirror-hg = silvermirror.hg:main [mirror-hg]
 
       [silvermirror.reflectors]
       unison = silvermirror.unison:unison
