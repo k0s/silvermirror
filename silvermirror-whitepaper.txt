@@ -228,3 +228,8 @@ functionality could be added to SilverMirror so that up-to-date
 versions of web resources could be maintained.  This infrastructure
 could also include notions for updating versioned resources (see
 Behavior Respecting Versioned Directories) with parallel notation.
+
+ * portable SilverMirror:  a utility should be created to put a
+SilverMirror backup scheme on portable media.  This not only
+includes a backup of the files, but also the SilverMirror program and
+all of the files necessary to create a new SilverMirror node.
