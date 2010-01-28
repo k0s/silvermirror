@@ -19,7 +19,7 @@ def update(host, path):
     try: 
         repo = hg.repository(_ui, path)
         print 'Updating %s:' % path
-    except mercurial.repo.RepoError:
+    except Exception, e:
         repo = hg.repository(_ui, url)
         print 'Cloning %s:' % path
         commands.clone(_ui, repo, pull=False, uncompressed=False, rev=None, noupdate=False)
