@@ -18,7 +18,8 @@ setup(name='silvermirror',
       zip_safe=False,
       install_requires=[
         'martINI',
-        'netifaces'
+        'netifaces',
+        'pexpect',
       ],
       extras_require={
         'mirror-hg': [ 'lxml' ],
