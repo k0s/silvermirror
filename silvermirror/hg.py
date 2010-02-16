@@ -76,6 +76,9 @@ def main(args=sys.argv[1:]):
             print repo
         sys.exit(0)
 
+    if not os.path.exists(options.directory):
+        os.mkdir(options.directory)
+
     os.chdir(options.directory)
     for repo in repos:
         update(options.host, repo)
