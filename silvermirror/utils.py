@@ -9,9 +9,17 @@ def home():
 
 def ip_addresses():
     """dictionary of ip4 addresses for the machine"""
+    interfaces = []
+    for i in netifaces.interfaces():
+        try:
+            value = netifaces.ifaddresses(i).get(2)
+            if value:
+                interfaces.append(i)
+        except ValueError:
+            continue
+
     return dict([(i, netifaces.ifaddresses(i)[2][0]['addr'])
-                 for i in netifaces.interfaces()
-                 if netifaces.ifaddresses(i).get(2)
+                 for i in interfaces
                  ])
 
 if __name__ == '__main__':
