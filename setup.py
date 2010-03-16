@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-version = '0.1'
+version = '0.1.1'
 
 setup(name='silvermirror',
       version=version,
@@ -24,9 +24,6 @@ setup(name='silvermirror',
       extras_require={
         'mirror-hg': [ 'lxml' ],
         },
-      dependency_links=[
-        'https://svn.openplans.org/svn/standalone/martINI#egg=martINI',
-        ],
       entry_points="""
       # -*- Entry points: -*-
       [console_scripts]
