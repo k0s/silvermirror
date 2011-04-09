@@ -233,3 +233,5 @@ Behavior Respecting Versioned Directories) with parallel notation.
 SilverMirror backup scheme on portable media.  This not only
 includes a backup of the files, but also the SilverMirror program and
 all of the files necessary to create a new SilverMirror node.
+
+ * SilverMirror + Firefox Sync
