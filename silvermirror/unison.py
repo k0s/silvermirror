@@ -3,7 +3,7 @@ unison backend for silvermirror
 """
 
 import pexpect
-
+import subprocess
 from interface import Reflector
 
 class unison(Reflector):
@@ -16,8 +16,11 @@ class unison(Reflector):
         command = ' '.join(command)
         print command # XXX debug -- should go to logging
         if not test:
-            child = pexpect.spawn(command, timeout=36000, maxread=1)
-            child.expect('password: ')
-            child.sendline(password[host])
-            print child.read() # XXX -> logging
-
+            if password:
+                child = pexpect.spawn(command, timeout=36000, maxread=1)
+                child.expect('password: ')
+                child.sendline(password)
+                print child.read() # XXX -> logging
+            else:
+                # XXX should not use shell=True
+                subprocess.call(command, shell=True)
