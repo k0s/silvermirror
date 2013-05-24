@@ -20,15 +20,13 @@ setup(name='silvermirror',
         'martINI',
         'netifaces',
         'pexpect',
+        'lxml',
       ],
-      extras_require={
-        'mirror-hg': [ 'lxml' ],
-        },
       entry_points="""
       # -*- Entry points: -*-
       [console_scripts]
       silvermirror = silvermirror.unify:main
-      mirror-hg = silvermirror.hg:main [mirror-hg]
+      mirror-hg = silvermirror.hg:main
 
       [silvermirror.reflectors]
       unison = silvermirror.unison:unison
