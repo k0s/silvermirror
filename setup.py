@@ -20,7 +20,6 @@ setup(name='silvermirror',
         'martINI',
         'netifaces',
         'pexpect',
-        'lxml',
       ],
       entry_points="""
       # -*- Entry points: -*-
