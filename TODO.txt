@@ -1,0 +1,7 @@
+= silvermirror TODO =
+
+/actionable items for silvermirror/
+
+- post-factor script to take format
+  e.g. `examples/silvermirror-TODO.txt` and clean up after it
+

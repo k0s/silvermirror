@@ -1,0 +1,32 @@
+Connected [//k0s//home/jhammel/web -> //system76-pc//home/jhammel/web]
+Looking for changes
+  Waiting for changes from server      
+Reconciling changes
+new file <-?-> new file   TODO.txt  
+local        : new file           modified on 2013-05-06 at 23:56:45  size 448       rw-rw-r--
+k0s          : new file           modified on 2013-05-13 at 18:08:50  size 510       rw-rw-r--
+new file <-?-> new file   blog/k0s/entries/public/20130504220851  
+local        : new file           modified on 2013-05-06 at 23:56:46  size 421       rw-r--r--
+k0s          : new file           modified on 2013-05-08 at  1:14:09  size 422       rw-r--r--
+new file <-?-> new file   links/checkvist.json  
+local        : new file           modified on 2013-05-06 at 23:56:46  size 158       rw-r--r--
+k0s          : new file           modified on 2013-05-09 at 15:30:51  size 170       rw-r--r--
+changed  <-?-> changed    site/comedy/joeymartinelli.txt  
+local        : changed file       modified on 2013-05-06 at 23:56:49  size 844       rw-rw-r--
+k0s          : changed file       modified on 2013-06-12 at 10:14:40  size 881       rw-rw-r--
+new file <-?-> new file   site/portfolio/X.txt  
+local        : new file           modified on 2013-05-06 at 23:56:49  size 77        rw-rw-r--
+k0s          : new file           modified on 2013-05-31 at 17:27:42  size 219       rw-rw-r--
+new file <-?-> new file   site/portfolio/a2a.txt  
+local        : new file           modified on 2013-05-06 at 23:56:49  size 77        rw-rw-r--
+k0s          : new file           modified on 2013-05-09 at 20:43:49  size 153       rw-rw-r--
+No updates to propagate
+unison -auto -batch docs ssh://k0s.org/docs
+Contacting server...
+Connected [//k0s//home/jhammel/docs -> //system76-pc//home/jhammel/docs]
+Looking for changes
+  Waiting for changes from server
+Reconciling changes
+props    <-?-> props      Netflix.html  
+local        : changed props      modified on 2013-06-05 at  0:39:37  size 930426    rw-rw-r--
+k0s          : changed props      modified on 2013-06-05 at  0:44:29  size 930426    rw-r--r--
