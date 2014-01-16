@@ -2,6 +2,23 @@
 
 /actionable items for silvermirror/
 
+- hg-update-all -> update-all (git+hg, etc)::
+
+hg-update-all () 
+{ 
+    for i in *;
+    do
+        if [ -e $i/.hg ]; then
+            cd $i;
+            hg pull;
+            hg update;
+            cd -;
+        fi;
+    done
+}
+
+
+  
+
 - post-factor script to take format
   e.g. `examples/silvermirror-TODO.txt` and clean up after it
-
