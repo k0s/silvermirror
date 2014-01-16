@@ -112,7 +112,7 @@ def unify(conf, _resources, test=False, verbose=True, notification_prefix='\n***
                     resources = { key: value }
                     break
     if test:
-        log("Resources:\n%s")
+        log("Resources:\n")
         pprint(resources)
 
     ### choose reflector backend
@@ -124,7 +124,7 @@ def unify(conf, _resources, test=False, verbose=True, notification_prefix='\n***
     for index, resource in enumerate(resources):
 
         # echo resource
-        log("syncing:'%s' [%d/%d]" % (resource, index, len(resources)))
+        log("syncing:'%s' [%d/%d]" % (resource, index+1, len(resources)))
 
         # loop over hosts
         for host in hosts:
