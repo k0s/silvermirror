@@ -17,6 +17,7 @@ def make_config(filename):
     # XXX needed?
     raise NotImplementedError('Need to specify a config file, like\n~/silvermirror/silvermirror.ini')
 
+
 def read_config(filename):
     config = ConfigMunger(filename).dict()
 
@@ -59,15 +60,18 @@ def read_config(filename):
     config = { 'main': main, 'resources': config }
     return config
 
-def unify(conf, _resources, test=False):
+def unify(conf, _resources, test=False, verbose=True, notification_prefix='\n*** SilverMirror; '):
+    # TODO: -> OO
+
+    # log function
+    def log(message):
+        if verbose:
+            print ("%s%s" % (notification_prefix, message))
 
     # passwords
     pw = {}
 
-    # XXX needed for now
-    assert conf['main']['basedir'] == home()
-
-    ### determine hosts to sync with
+    # determine hosts to sync with
     hosts = conf['hosts']
     addresses = ip_addresses().values()
     hosts = hosts.difference(addresses) # don't sync with self
@@ -84,11 +88,9 @@ def unify(conf, _resources, test=False):
             continue
         _hosts.append(host)
     hosts = _hosts
-    if test:
-        print 'Hosts:'
-        for host in hosts:
-            print host
-    assert hosts
+    log("Hosts:\n%s" % '\n'.join(hosts))
+    if not hosts:
+        raise AssertionError("No hosts specified")
 
     if conf['main']['password']:
         for host in hosts:
@@ -110,7 +112,7 @@ def unify(conf, _resources, test=False):
                     resources = { key: value }
                     break
     if test:
-        print 'Resources:'
+        log("Resources:\n%s")
         pprint(resources)
 
     ### choose reflector backend
@@ -119,7 +121,12 @@ def unify(conf, _resources, test=False):
 
     ### sync with hosts
     os.chdir(conf['main']['basedir'])
-    for resource in resources:
+    for index, resource in enumerate(resources):
+
+        # echo resource
+        log("syncing:'%s' [%d/%d]" % (resource, index, len(resources)))
+
+        # loop over hosts
         for host in hosts:
             reflector.sync(host, resource, resources[resource]['ignore'], pw.get('host'), test)
     os.chdir(cwd)
@@ -151,13 +158,11 @@ def main(args=sys.argv[1:]):
         else:
             conf = make_config(user_conf)
 
-    # XXX needed for now
-    assert conf['main']['basedir'] == home()
-
     # fix up configuration from command line options
     conf['hosts'] = set(options.hosts or conf['main']['hosts'])
     conf['main']['password'] = options.password and conf['main']['password']
 
+    # mirror all the things
     unify(conf, args, options.test)
 
 if __name__ == '__main__':

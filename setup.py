@@ -1,19 +1,19 @@
 from setuptools import setup, find_packages
 
-version = '0.2'
+version = '0.2.1'
 
 setup(name='silvermirror',
       version=version,
       description="mirror files across hosts",
       long_description="""\
 """,
-      classifiers=[], # Get strings from http://pypi.python.org/pypi?%3Aaction=list_classifiers
+      classifiers=[],
       keywords='mirror unison',
       author='Jeff Hammel',
       author_email='k0scist@gmail.com',
       url='http://explosivedecompression.net',
       license='GPL',
-      packages=find_packages(exclude=['ez_setup', 'examples', 'tests']),
+      packages=['silvermirror'],
       include_package_data=True,
       zip_safe=False,
       install_requires=[
