@@ -15,7 +15,7 @@ from utils import ip_addresses
 
 def make_config(filename):
     # XXX needed?
-    raise NotImplementedError('Need to specify a config file, like\n~/silvermirror/silvermirror.ini')
+    raise NotImplementedError('Need to specify a config file, like\n~/.silvermirror')
 
 
 def read_config(filename):
