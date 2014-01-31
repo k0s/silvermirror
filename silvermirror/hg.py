@@ -67,7 +67,8 @@ def main(args=sys.argv[1:]):
     parser = OptionParser()
     parser.add_option('-H', '--host', dest='host')
     parser.add_option('-d', '--directory', dest='directory',
-                      default=os.path.join(os.environ['HOME'], 'hg'))
+                      default=os.path.join(os.environ['HOME'], 'hg'),
+                      help="directory to clone/update to")
     parser.add_option('--list', dest='list',
                       action='store_true', default=False)
     options, args = parser.parse_args(args)
