@@ -34,6 +34,7 @@ def update(host, path):
 
     commands.pull(_ui, repo, url, rev=None, force=False, update=True)
 
+# TODO:
 # def repositories(path):
 #     """
 #     return all hg repositories in a path
@@ -58,7 +59,7 @@ def repositories(url):
     """
     element = lxml.html.parse(url)
     tds = element.xpath('//tr[position() > 1]/td[1]')
-    repos = [ i.text_content() for i in tds ]
+    repos = [i.text_content() for i in tds]
     return repos
 
 
