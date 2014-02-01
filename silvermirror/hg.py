@@ -4,6 +4,7 @@
 stub for the hg backend of silvermirror
 """
 
+import hglib # http://mercurial.selenic.com/wiki/PythonHglib
 import os
 import sys
 import argparse
