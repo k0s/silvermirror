@@ -46,7 +46,7 @@ def update(host, path):
 
 #     repos = []
 #     for d in directories:
-#         try: 
+#         try:
 #             repo = hg.repository(ui, d)
 #             repos.append(os.path.basename(d))
 #         except mercurial.repo.RepoError:
@@ -74,7 +74,7 @@ def main(args=sys.argv[1:]):
     options, args = parser.parse_args(args)
     if not requirements_fulfilled:
         # Hack; this should all be better o_O
-        parser.error("Must have mercurial and lxml packages to use, sorry")
+        parser.error("Must have mercurial and lxml packages to use, sorry: {}".format(e))
     if not options.host:
         parser.print_usage()
         parser.exit()
