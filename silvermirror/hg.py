@@ -24,7 +24,7 @@ def update(source, path):
     try:
         repo = hglib.open(path)
         print ('Updating {}:'.format(path))
-        repo.pull(host, update=True, insecure=True)
+        repo.pull(source, update=True, insecure=True)
     except ServerError:
         print ('Cloning {} -> {}'.format(source, path))
         repo = hglib.clone(source, path)
