@@ -28,13 +28,13 @@ def update(host, path):
     except Exception, e:
         import pdb;pdb.set_trace()
         repo = hg.repository(_ui, url)
-        print 'Cloning %s:' % path
+        print ('Cloning {}:'.format(path))
         commands.clone(_ui, repo, pull=False, uncompressed=False, rev=None, noupdate=False)
         return
 
     commands.pull(_ui, repo, url, rev=None, force=False, update=True)
 
-# TODO:
+# TODO: local repository
 # def repositories(path):
 #     """
 #     return all hg repositories in a path
