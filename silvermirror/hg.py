@@ -20,15 +20,13 @@ def update(host, path):
     """
     get changes from host on path
     """
-    _ui = ui.ui()
     url = '%s/%s' % (host, path)
     try:
-        repo = hg.repository(_ui, path)
-        print 'Updating %s:' % path
+        repo = hg.repository(path)
+        print ('Updating {}:'.format(path))
     except Exception, e:
-        import pdb;pdb.set_trace()
         repo = hg.repository(_ui, url)
-        print ('Cloning {}:'.format(path))
+        print ('Cloning {} -> {}'.format(url, path))
         commands.clone(_ui, repo, pull=False, uncompressed=False, rev=None, noupdate=False)
         return
 
