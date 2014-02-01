@@ -26,7 +26,7 @@ def update(source, path):
         print ('Updating {}:'.format(path))
         repo.pull(host, update=True, insecure=True)
     except ServerError:
-        print ('Cloning {} -> {}'.format(url, path))
+        print ('Cloning {} -> {}'.format(source, path))
         repo = hglib.clone(source, path)
 
 
@@ -91,8 +91,9 @@ def main(args=sys.argv[1:]):
     if not os.path.exists(options.directory):
         os.mkdir(options.directory)
     for repo in repos:
+        source = '{}/{}'.format(options.host, repo)
         dest = os.path.join(options.directory, repo)
-        update(options.host, dest)
+        update(source, dest)
 
 if __name__ == '__main__':
     main()
