@@ -68,11 +68,11 @@ def main(args=sys.argv[1:]):
 
     # parse command line
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('host', dest='host',
+    parser.add_argument('host',
                       help="URL of mercurial repository index page")
     parser.add_argument('-d', '--directory', dest='directory',
-                      default=os.path.join(os.environ['HOME'], 'hg'),
-                      help="base directory to clone/update to [DEFAULT: %default]")
+                        default=os.path.join(os.environ['HOME'], 'hg'),
+                        help="base directory to clone/update to [DEFAULT: %(default)s]")
     parser.add_argument('--list', dest='list',
                       action='store_true', default=False,
                       help="list repositories and exit")
