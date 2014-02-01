@@ -8,6 +8,7 @@ import hglib # http://mercurial.selenic.com/wiki/PythonHglib
 import os
 import sys
 import argparse
+from hglib.error import ServerError
 
 _import_error = None
 try:
@@ -16,21 +17,18 @@ except ImportError as _import_error:
     pass
 
 
-def update(host, path):
+def update(source, path):
     """
     get changes from host on path
     """
-    url = '%s/%s' % (host, path)
     try:
-        repo = hg.repository(path)
+        repo = hglib.open(path)
         print ('Updating {}:'.format(path))
-    except Exception, e:
-        repo = hg.repository(_ui, url)
+        repo.pull(host, update=True, insecure=True)
+    except ServerError:
         print ('Cloning {} -> {}'.format(url, path))
-        commands.clone(_ui, repo, pull=False, uncompressed=False, rev=None, noupdate=False)
-        return
+        repo = hglib.clone(source, path)
 
-    commands.pull(_ui, repo, url, rev=None, force=False, update=True)
 
 # TODO: local repository
 # def repositories(path):
@@ -93,7 +91,8 @@ def main(args=sys.argv[1:]):
     if not os.path.exists(options.directory):
         os.mkdir(options.directory)
     for repo in repos:
-        update(options.host, repo)
+        dest = os.path.join(options.directory, repo)
+        update(options.host, dest)
 
 if __name__ == '__main__':
     main()
