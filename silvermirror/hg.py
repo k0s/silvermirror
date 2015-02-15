@@ -22,6 +22,8 @@ def update(source, path):
     """
     get changes from host on path
     """
+
+
     try:
         repo = hglib.open(path)
         print ('Updating {}:'.format(path))
@@ -30,25 +32,6 @@ def update(source, path):
         print ('Cloning {} -> {}'.format(source, path))
         repo = hglib.clone(source, path)
 
-
-# TODO: local repository
-# def repositories(path):
-#     """
-#     return all hg repositories in a path
-#     """
-
-#     ui = ui.ui()
-#     files = [ os.path.join(path, f) for f in os.listdir(path) ]
-#     directories = [ f for f in files if os.path.isdir(f) ]
-
-#     repos = []
-#     for d in directories:
-#         try:
-#             repo = hg.repository(ui, d)
-#             repos.append(os.path.basename(d))
-#         except mercurial.repo.RepoError:
-#             pass
-#     return repos
 
 def repositories(url):
     """
