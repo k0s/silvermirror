@@ -18,20 +18,25 @@ except ImportError as _import_error:
     pass
 
 
+def clone(source, path):
+    print ('Cloning {} -> {}'.format(source, path))
+    return hglib.clone(source, path)
+
 def update(source, path):
     """
     get changes from host on path
     """
 
+    if not os.path.exists(path):
+        return clone(source, path)
 
     try:
         repo = hglib.open(path)
-        print ('Updating {}:'.format(path))
+        print ('Updating {}'.format(path))
         repo.pull(source, update=True, insecure=True)
     except ServerError:
-        print ('Cloning {} -> {}'.format(source, path))
         repo = hglib.clone(source, path)
-
+    return repo
 
 def repositories(url):
     """
