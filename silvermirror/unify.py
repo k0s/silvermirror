@@ -13,8 +13,9 @@ import sys
 from martini.config import ConfigMunger
 from pkg_resources import iter_entry_points
 from pprint import pprint
-from utils import home
-from utils import ip_addresses
+from .utils import home
+from .utils import ip_addresses
+
 
 def make_config(filename):
     # XXX needed?
@@ -22,6 +23,8 @@ def make_config(filename):
 
 
 def read_config(filename):
+    """read configuration `filename`"""
+
     config = ConfigMunger(filename).dict()
 
     ### main configuration

@@ -2,10 +2,13 @@
 
 import netifaces
 import os
+import sys
+
 
 def home():
     # XXX needed? better way of doing?
     return os.environ['HOME']
+
 
 def ip_addresses():
     """dictionary of ip4 addresses for the machine"""
@@ -22,6 +25,11 @@ def ip_addresses():
                  for i in interfaces
                  ])
 
-if __name__ == '__main__':
+
+def main(args=sys.argv[1:]):
     for name, value in sorted(ip_addresses().items()):
-        print '%s : %s' % (name, value)
+        print ('%s : %s' % (name, value))
+
+
+if __name__ == '__main__':
+    main()
