@@ -1,6 +1,6 @@
 from setuptools import setup
 
-version = '0.2.2'
+version = '0.2.3'
 
 setup(name='silvermirror',
       version=version,
@@ -17,7 +17,7 @@ setup(name='silvermirror',
       include_package_data=True,
       zip_safe=False,
       install_requires=[
-          'martINI',
+          'martINI >= 0.6',
           'netifaces',
           'pexpect',
           'python-hglib',
