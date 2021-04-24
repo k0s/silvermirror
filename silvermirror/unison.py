@@ -4,7 +4,7 @@ unison backend for silvermirror
 
 import pexpect
 import subprocess
-from interface import Reflector
+from .interface import Reflector
 
 class unison(Reflector):
 
