@@ -59,7 +59,7 @@ def read_config(filename):
         # XXX  regexps for now (see `man unison`)
         # - this is bad as whitespace patterns cannot be ignored
         ignore = main['ignore'][:]
-        if config[resource].has_key('ignore'):
+        if 'ignore' in config[resource]:
             ignore += config[resource]['ignore'].split()
         config[resource]['ignore'] = ignore
 
