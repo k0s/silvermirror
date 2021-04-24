@@ -14,13 +14,13 @@ class unison(Reflector):
             command.extend(('-ignore', "'Name %s'" % i))
 
         command = ' '.join(command)
-        print command # XXX debug -- should go to logging
+        print(command)
         if not test:
             if password:
                 child = pexpect.spawn(command, timeout=36000, maxread=1)
                 child.expect('password: ')
                 child.sendline(password)
-                print child.read() # XXX -> logging
+                print(child.read())
             else:
                 # XXX should not use shell=True
                 subprocess.call(command, shell=True)
