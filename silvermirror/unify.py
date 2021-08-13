@@ -27,8 +27,11 @@ def make_config(filename):
 def ini2dict(filename):
     config = configparser.ConfigParser()
     config.read(filename)
+    retval = {}
     for section in config.sections():
-        raise NotImplementedError('TODO')
+        retval[section] = dict(config.items(section, raw=True))
+    return retval
+
 
 def read_config(filename):
     """read configuration `filename`"""
