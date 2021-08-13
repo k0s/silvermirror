@@ -5,6 +5,7 @@ unify virtual filesystems
 """
 
 import argparse
+import configparser
 import getpass
 import json
 import os
@@ -23,10 +24,17 @@ def make_config(filename):
     raise NotImplementedError('Need to specify a config file, like\n~/.silvermirror')
 
 
+def ini2dict(filename):
+    config = configparser.ConfigParser()
+    config.read(filename)
+    for section in config.sections():
+        raise NotImplementedError('TODO')
+
 def read_config(filename):
     """read configuration `filename`"""
 
-    config = ConfigMunger(filename).dict()
+    # config = ConfigMunger(filename).dict()
+    config = ini2dict(filename)
 
     ### main configuration
     main = config.pop('::SilverMirror::', {})
