@@ -1,12 +1,10 @@
 from setuptools import setup
 
-version = '0.4'
+version = '0.5'
 
 setup(name='silvermirror',
       version=version,
       description="mirror files across hosts",
-      long_description="""\
-""",
       classifiers=[],
       keywords='mirror unison',
       author='Jeff Hammel',
