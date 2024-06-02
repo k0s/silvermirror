@@ -77,8 +77,8 @@ def main(args=sys.argv[1:]):
     repos = repositories(options.host)
     if options.list:
         for repo in repos:
-            print repo
-        sys.exit(0)
+            print(repo)
+        return
 
     # clone/update repos to directory
     if not os.path.exists(options.directory):
@@ -89,4 +89,4 @@ def main(args=sys.argv[1:]):
         update(source, dest)
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main() or 0)
