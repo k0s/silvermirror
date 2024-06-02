@@ -17,10 +17,11 @@ setup(name='silvermirror',
       include_package_data=True,
       zip_safe=False,
       install_requires=[
+          # TODO: lxml , required for mirror-hg
           'martINI >= 0.6',
           'netifaces',
           'pexpect',
-          'python-hglib',
+          'python-hglib',  # Alternative to investigate:  https://pypi.org/project/hglib/
       ],
       entry_points="""
       # -*- Entry points: -*-
